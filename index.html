@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portafolio</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif; 
+        background: #f8f6f2; 
+        color: #562B05;
+        line-height: 1.6;
+      } 
+
+      /* trabajos */
+      #contenedor {
+        width: 90%;
+        max-width: 900px;
+        margin: 2rem auto; /* centrar entre arriba y abajo*/
+        display: flex;
+        flex-wrap: wrap; /* filas */
+        gap: 1.5rem; /* espacio */
+      }
+
+      /* estilo de las tarjetas */
+      .tarjeta {
+        flex: 1 1 calc(45% - 1rem); 
+        background: #fffdf9; 
+        padding: 1.2rem;
+        border-radius: 8px; /* bordes redondeados */
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06); /* sombra mini mini*/
+        transition: all 0.3s ease;
+      }
+
+      /* animación */
+      .tarjeta:hover {
+        border-color: #cbb89d;
+        transform: translateY(-4px); /* mini elevación */
+      }
+
+      /* tarjeta destacada */
+      .tarjeta.destacado {
+        flex: 1 1 100%;
+        border: 2px solid #cbb89d;
+        background: #fdfaf5;
+      }
+
+      /* imágenes */
+      .tarjeta img {
+        max-width: 100%; 
+        display: block;
+        margin: 0 auto 1rem;
+        border-radius: 6px;
+      }
+
+      /* videos */
+      .tarjeta video {
+        width: 100%;
+        height: 200px;
+        display: block;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      /* títulos de cada uno */
+      .tarjeta h1 {
+        font-size: 1.1rem;
+        margin-bottom: 0.6rem;
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+        border-bottom: 1px solid #e0dcd2;
+        padding-bottom: 0.3rem;
+        color: #562B05;
+      }
+
+      /* descripción */
+      .tarjeta p {
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+
+      /* caja final */
+      .fin {
+        flex: 1 1 100%;
+        text-align: center;
+        background: #f1ede7;
+        padding: 1rem;
+        border-top: 1px solid #ddd;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        color: #3a3a3a;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- trabajos -->
+    <div id="contenedor"></div> <!-- js aqui-->
+
+    <script>
+      // array con las tarjetas de los trabajos
+      // +src +type
+      const trabajos = [
+        {
+          title: "DONGUI",
+          category: "gráfico",
+          type: "image", // sigue siendo imagen
+          src: "primerdongui.jpg",
+          description: "Rediseño del packaging de un corndog coreano, entendiendo su uso en la calle. ¡Pélalo como plátano!"
+        },
+        {
+          title: "PICNIC",
+          category: "experimental",
+          type: "video", // videovideo
+          src: "picnic.mp4", // ruta del video 
+          description: "Trabajando con el Coro Italiano, se crea un picnic en conceptualización de la experiencia y el sentir. Se revela el desequilibrio oculto en el juego."
+        },
+        {
+          title: "Trabajo destacado",
+          category: "destacado", // que ocupe todo el ancho
+          type: "image",
+          src: "destacado.jpg",
+          description: "Este es un proyecto destacado en mi portafolio. (tengo que ver que pongo aquí jeje)"
+        },
+        {
+          title: "CrickCrack",
+          category: "industrial",
+          type: "image",
+          src: "dragon.jpeg",
+          description: "Trabajando con la Papelaria, se busca una forma lúdica y entretenida de ayudar a la pérdida de motricidad fina en niños de 5 a 7 años. Con un Crick! y un Crack! se permite estimular el movimiento de pinza y de muñeca, fortaleciendo la motricidad que se ha visto disminuida."
+        }
+      ];
+
+      // contenedor de nuevo
+      const contenedor = document.querySelector("#contenedor");
+
+      // array y html dinamico
+      trabajos.forEach((trabajo) => {
+        let contenidoMedia;
+
+        if(trabajo.type === "image"){
+          // <img>
+          contenidoMedia = `<img src="${trabajo.src}" alt="${trabajo.title}">`;
+        } else if(trabajo.type === "video"){
+          // <video> 
+          contenidoMedia = `
+            <video controls>
+              <source src="${trabajo.src}" type="video/mp4">
+              Tu navegador no soporta el video.
+            </video>
+          `;
+        }
+
+        // tarjeta
+        contenedor.innerHTML += `
+          <div class="tarjeta ${trabajo.category}">
+            <h1>${trabajo.title}</h1>
+            ${contenidoMedia} <!-- se mostrará video o imagen según type -->
+            <p>${trabajo.description}</p>
+          </div>
+        `;
+      });
+
+      // msje final
+      contenedor.innerHTML += `
+        <div class="fin">¡Hasta pronto!</div>
+      `;
+    </script>
+  </body>
+</html>
